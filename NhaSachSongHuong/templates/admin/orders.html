@@ -67,9 +67,9 @@
 
     <!-- BẢNG ĐƠN HÀNG -->
     <div class="card-body p-0">
-        <div class="table-responsive">
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Danh sách đơn hàng quản trị">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th class="ps-3" style="width: 75px;">Mã đơn</th>
                         <th>Ngày tạo</th>
@@ -100,7 +100,7 @@
                                 </div>
                             </td>
                             <td class="text-center">
-                                {% if order.payment_method == 'COD' %}
+                                {% if order.payment_method in ('COD', 'Tiền mặt khi nhận hàng') %}
                                 <span class="badge bg-light text-dark border">COD</span>
                                 {% else %}
                                 <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">Chuyển khoản</span>

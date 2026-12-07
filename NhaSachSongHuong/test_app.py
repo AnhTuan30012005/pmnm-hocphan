@@ -336,6 +336,16 @@ class NhaSachSongHuongTestSuite(unittest.TestCase):
         finally:
             app.config["WTF_CSRF_ENABLED"] = prev
 
+    def test_12_editorial_ui_and_book_covers(self):
+        """Kiểm tra giao diện CSS mới, banner Sông Hương và ảnh bìa sách mặc định."""
+        res = self.client.get("/books")
+        self.assertEqual(res.status_code, 200)
+        html = res.get_data(as_text=True)
+        self.assertIn("songhuong.css", html)
+        self.assertIn("hero-songhuong.jpg", html)
+        self.assertIn("python-co-ban.jpg", html)
+        self.assertIn("giao-trinh-flask.jpg", html)
+
 
 if __name__ == "__main__":
     unittest.main()

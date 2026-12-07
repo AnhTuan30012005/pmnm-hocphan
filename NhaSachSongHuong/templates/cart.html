@@ -17,10 +17,10 @@
 </div>
 
 {% if cart['items'] %}
-<div class="card p-3 mb-4 shadow-sm border-0">
-    <div class="table-responsive">
+<div class="paper-card p-3 mb-4">
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng sách trong giỏ hàng">
         <table class="table align-middle mb-0">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th style="width: 80px;">Ảnh</th>
                     <th>Sách</th>
@@ -32,14 +32,15 @@
             </thead>
             <tbody>
                 {% for item in cart['items'] %}
+                {% set cover_src = book_cover_url(item.book) %}
                 <tr>
                     <td>
-                        {% if item.book.image %}
-                        <img src="{{ url_for('static', filename='uploads/' ~ item.book.image) }}" class="rounded border"
-                            style="width: 50px; height: 65px; object-fit: cover;" alt="{{ item.book.title }}">
+                        {% if cover_src %}
+                        <img src="{{ cover_src }}" class="rounded border"
+                            style="width: 50px; height: 68px; object-fit: cover;" alt="{{ item.book.title }}">
                         {% else %}
                         <div class="rounded border bg-light d-flex align-items-center justify-content-center"
-                            style="width: 50px; height: 65px;">
+                            style="width: 50px; height: 68px;">
                             <i class="bi bi-book text-muted"></i>
                         </div>
                         {% endif %}
@@ -119,14 +120,14 @@
     </div>
 
     <div>
-        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg px-4 fw-bold shadow-sm">
-            Đặt hàng →
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg px-4 fw-semibold">
+            Tiến hành đặt hàng
         </a>
     </div>
 </div>
 
 {% else %}
-<div class="text-center py-5 card border-0 shadow-sm p-4">
+<div class="paper-card text-center py-5 p-4">
     <div class="p-3 bg-light rounded-circle d-inline-block mx-auto mb-3 text-muted">
         <i class="bi bi-cart-x fs-1"></i>
     </div>

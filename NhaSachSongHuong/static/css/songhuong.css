@@ -1,0 +1,513 @@
+/* Nhà sách Sông Hương — Perfume River Literary Studio
+ * Palette: Paper Ivory #FBF9F5 | Sheet White #FFFFFF | Huong Indigo #1B3B5A | Bookmark Amber #C26D1F | Ink #1D242B
+ * Display: Lora (serif) | UI: Be Vietnam Pro (sans-serif)
+ */
+
+:root {
+    --paper-ivory: #fbf9f5;
+    --paper-tint: #f3efe6;
+    --surface-sheet: #ffffff;
+    --huong-indigo: #1b3b5a;
+    --huong-indigo-hover: #122940;
+    --huong-indigo-soft: #eaf1f8;
+    --huong-amber: #c26d1f;
+    --huong-amber-soft: #fdf3e7;
+    --ink-charcoal: #1d242b;
+    --ink-muted: #5b6570;
+    --hairline-sand: #e5e0d5;
+    --sidebar-width: 256px;
+    --radius-card: 14px;
+    --radius-sm: 10px;
+    accent-color: var(--huong-indigo);
+}
+
+body {
+    background-color: var(--paper-ivory);
+    color: var(--ink-charcoal);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .editorial-serif, .brand-wordmark {
+    font-family: "Lora", Georgia, serif;
+    letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Override Bootstrap primary cleanly to Huong Indigo */
+.btn-primary {
+    --bs-btn-bg: var(--huong-indigo);
+    --bs-btn-border-color: var(--huong-indigo);
+    --bs-btn-hover-bg: var(--huong-indigo-hover);
+    --bs-btn-hover-border-color: var(--huong-indigo-hover);
+    --bs-btn-active-bg: #0f2134;
+    --bs-btn-active-border-color: #0f2134;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--huong-indigo);
+    --bs-btn-border-color: var(--huong-indigo);
+    --bs-btn-hover-bg: var(--huong-indigo);
+    --bs-btn-hover-border-color: var(--huong-indigo);
+    --bs-btn-active-bg: var(--huong-indigo-hover);
+    font-weight: 600;
+}
+
+.text-primary {
+    color: var(--huong-indigo) !important;
+}
+
+.bg-primary {
+    background-color: var(--huong-indigo) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Storefront Navigation Bar (Accessible current-page underline indicator)
+ * ------------------------------------------------------------------------- */
+.navbar-main {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline-sand);
+    padding: 0.72rem 0;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ink-charcoal);
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--huong-indigo);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.brand-wordmark {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--huong-indigo);
+}
+
+.brand-subline {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-weight: 500;
+}
+
+.nav-store-link {
+    position: relative;
+    color: var(--ink-charcoal);
+    font-weight: 600;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-store-link:hover {
+    color: var(--huong-indigo);
+    background-color: var(--paper-tint);
+}
+
+.nav-store-link[aria-current="page"] {
+    color: var(--huong-indigo);
+}
+
+.nav-store-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--huong-amber);
+}
+
+.cart-btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-sand);
+    background: var(--surface-sheet);
+    color: var(--ink-charcoal);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cart-btn-pill:hover {
+    border-color: var(--huong-indigo);
+    background: var(--huong-indigo-soft);
+    color: var(--huong-indigo);
+}
+
+.cart-badge-orange {
+    background-color: var(--huong-amber) !important;
+    color: #ffffff !important;
+    font-size: 0.75rem;
+    padding: 0.2em 0.55em;
+    border-radius: 999px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+ * Literary Hero Banner on /books
+ * ------------------------------------------------------------------------- */
+.bookstore-hero {
+    background: var(--surface-sheet);
+    border: 1px solid var(--hairline-sand);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 992px) {
+    .bookstore-hero {
+        grid-template-columns: 1.25fr 1fr;
+        min-height: 230px;
+    }
+}
+
+.bookstore-hero-copy {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bookstore-hero-media {
+    position: relative;
+    min-height: 170px;
+    background: var(--paper-tint);
+}
+
+.bookstore-hero-media img {
+    width: 100%;
+    height: 100%;
+    max-height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+.bookstore-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--hairline-sand);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.bookstore-hero-stats strong {
+    color: var(--huong-indigo);
+}
+
+/* -------------------------------------------------------------------------
+ * Book Filter Toolbar & Category Pills
+ * ------------------------------------------------------------------------- */
+.filter-sheet {
+    background: var(--surface-sheet);
+    border: 1px solid var(--hairline-sand);
+    border-radius: var(--radius-card);
+    padding: 0.9rem 1rem;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-sand);
+    background: var(--surface-sheet);
+    color: var(--ink-charcoal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.cat-pill:hover {
+    border-color: var(--huong-indigo);
+    color: var(--huong-indigo);
+}
+
+.cat-pill.active {
+    background: var(--huong-indigo);
+    border-color: var(--huong-indigo);
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+ * Book Cover Cards (3:4 portrait aspect ratio + crisp editorial framing)
+ * ------------------------------------------------------------------------- */
+.book-card {
+    position: relative;
+    background: var(--surface-sheet);
+    border: 1px solid var(--hairline-sand);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    border-color: #c9bfae;
+    box-shadow: 0 12px 26px -14px rgba(27, 59, 90, 0.25);
+}
+
+.book-card-media {
+    aspect-ratio: 3 / 4;
+    background: var(--paper-tint);
+    overflow: hidden;
+    position: relative;
+}
+
+.book-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.book-card:hover .book-card-media img {
+    transform: scale(1.025);
+}
+
+.book-card-body {
+    padding: 0.95rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.book-card-title {
+    font-family: "Lora", Georgia, serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.32;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.7rem;
+}
+
+.book-card-title a {
+    color: var(--ink-charcoal);
+    text-decoration: none;
+}
+
+.book-card-title a:hover {
+    color: var(--huong-indigo);
+}
+
+.book-price {
+    color: var(--huong-indigo);
+    font-weight: 700;
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stock-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+}
+
+.stock-chip-ok {
+    background: #eef6f0;
+    color: #1f6b3b;
+}
+
+.stock-chip-out {
+    background: #fdf0ef;
+    color: #b42318;
+}
+
+.paper-card {
+    background: var(--surface-sheet);
+    border: 1px solid var(--hairline-sand);
+    border-radius: var(--radius-card);
+}
+
+/* Detail Cover Frame */
+.detail-cover-frame {
+    aspect-ratio: 3 / 4;
+    max-height: 440px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper-tint);
+    border: 1px solid var(--hairline-sand);
+}
+
+.detail-cover-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* -------------------------------------------------------------------------
+ * Accessible Responsive Tables (sticky header, keyboard focus)
+ * ------------------------------------------------------------------------- */
+.table-wrapper {
+    width: 100%;
+    overflow: auto;
+    max-inline-size: 100%;
+    border-radius: var(--radius-sm);
+}
+
+.table-wrapper:focus-visible {
+    outline: 2px solid var(--huong-indigo);
+    outline-offset: 2px;
+}
+
+.table thead th {
+    background-color: var(--paper-tint);
+    color: var(--ink-charcoal);
+    font-weight: 700;
+    border-bottom: 1px solid var(--hairline-sand);
+    white-space: nowrap;
+}
+
+/* Footer */
+.footer-main {
+    margin-top: auto;
+    background-color: var(--surface-sheet);
+    border-top: 1px solid var(--hairline-sand);
+    padding: 1.4rem 0;
+}
+
+/* -------------------------------------------------------------------------
+ * Admin Portal Shell (Unified Perfume River Indigo Sidebar + Ivory Canvas)
+ * ------------------------------------------------------------------------- */
+.admin-body {
+    background-color: var(--paper-ivory);
+}
+
+.admin-sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background-color: #142b42;
+    color: #f1f5f9;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar .brand-title {
+    padding: 0 1.25rem 1.2rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-sidebar .nav-link {
+    color: #cbd5e1;
+    padding: 0.72rem 1.25rem;
+    font-weight: 500;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: var(--huong-amber);
+    font-weight: 600;
+}
+
+.admin-content {
+    margin-left: var(--sidebar-width);
+    padding: 1.75rem 2rem;
+    min-height: 100vh;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.admin-content .card {
+    background: var(--surface-sheet);
+    border: 1px solid var(--hairline-sand);
+    border-radius: var(--radius-card);
+    box-shadow: none;
+}
+
+.badge-pending {
+    background-color: var(--huong-amber);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.76rem;
+    border-radius: 999px;
+    padding: 0.22em 0.6em;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -3,21 +3,40 @@
 {% block title %}Danh Sách Sách · Nhà sách Sông Hương{% endblock %}
 
 {% block content %}
-<!-- Màn hình ①: Danh sách sách -->
-<div class="card p-3 mb-4 shadow-sm border-0">
-    <form method="GET" action="{{ url_for('book_list') }}" class="row g-2 align-items-center">
-        <!-- Ô tìm kiếm tên sách hoặc tác giả -->
+<!-- Hero Editorial Strip (không có chữ che ảnh, tỷ lệ gọn cho sách nổi lên ngay màn hình đầu) -->
+<section class="bookstore-hero mb-4">
+    <div class="bookstore-hero-copy">
+        <h1 class="h2 fw-bold mb-2" style="color: var(--huong-indigo);">
+            Tủ sách Công nghệ &amp; Giáo trình tuyển chọn
+        </h1>
+        <p class="text-muted mb-0" style="max-width: 56ch;">
+            Từ nền tảng Python, Flask, cơ sở dữ liệu quan hệ đến kiến trúc mã sạch — đóng gói kỹ, giao nhanh nội thành Huế và miễn phí vận chuyển từ 200.000đ.
+        </p>
+        <div class="bookstore-hero-stats">
+            <span><strong>{{ books|length }}</strong> đầu sách hiển thị</span>
+            <span><strong>{{ categories|length }}</strong> chuyên mục học thuật</span>
+            <span>Miễn phí giao từ <strong>200.000 đ</strong></span>
+        </div>
+    </div>
+    <div class="bookstore-hero-media">
+        <img src="{{ url_for('static', filename='img/books/hero-songhuong.jpg') }}"
+             alt="Góc đọc sách Nhà sách Sông Hương bên bờ sông Hương Huế"
+             loading="eager">
+    </div>
+</section>
+
+<!-- Màn hình ①: Thanh tìm kiếm & dải danh mục -->
+<section class="filter-sheet mb-4" aria-label="Tìm kiếm và lọc sách">
+    <form method="GET" action="{{ url_for('book_list') }}" class="row g-2 align-items-center mb-3">
         <div class="col-md-7 col-lg-8">
             <div class="input-group">
-                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" name="q" class="form-control border-start-0" placeholder="Tìm tên sách, tác giả..." value="{{ q }}">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input type="search" name="q" class="form-control" placeholder="Tìm theo tên sách hoặc tác giả..." value="{{ q }}" aria-label="Từ khóa tìm sách">
             </div>
         </div>
-
-        <!-- Lọc theo danh mục -->
         <div class="col-md-3 col-lg-3">
-            <select name="category_id" class="form-select">
-                <option value="">Mọi danh mục ▾</option>
+            <select name="category_id" class="form-select" aria-label="Chọn danh mục">
+                <option value="">Tất cả danh mục</option>
                 {% for cat in categories %}
                 <option value="{{ cat.id }}" {% if selected_category_id == cat.id %}selected{% endif %}>
                     {{ cat.name }}
@@ -25,75 +44,81 @@
                 {% endfor %}
             </select>
         </div>
-
-        <!-- Nút Lọc -->
-        <div class="col-md-2 col-lg-1">
-            <button type="submit" class="btn btn-primary w-100 fw-semibold">Lọc</button>
+        <div class="col-md-2 col-lg-1 d-grid">
+            <button type="submit" class="btn btn-primary fw-semibold">Lọc</button>
         </div>
     </form>
-</div>
 
-<!-- Lưới danh sách các thẻ sách -->
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <a href="{{ url_for('book_list', q=q) }}" class="cat-pill {% if not selected_category_id %}active{% endif %}">
+            Tất cả
+        </a>
+        {% for cat in categories %}
+        <a href="{{ url_for('book_list', category_id=cat.id, q=q) }}"
+           class="cat-pill {% if selected_category_id == cat.id %}active{% endif %}">
+            {{ cat.name }}
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Lưới thẻ sách (aspect-ratio 3:4 đồng nhất cho ảnh bìa) -->
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
     {% for book in books %}
+    {% set cover_src = book_cover_url(book) %}
     <div class="col">
-        <div class="card card-book h-100 d-flex flex-column">
-            <!-- Ảnh bìa -->
-            <a href="{{ url_for('book_detail', id=book.id) }}" class="text-decoration-none text-dark">
-                {% if book.image %}
-                <img src="{{ url_for('static', filename='uploads/' ~ book.image) }}" class="card-img-top book-cover-img" alt="{{ book.title }}">
+        <article class="book-card">
+            <a href="{{ url_for('book_detail', id=book.id) }}" class="book-card-media d-block text-decoration-none">
+                {% if cover_src %}
+                <img src="{{ cover_src }}" alt="Bìa sách {{ book.title }}" loading="lazy">
                 {% else %}
-                <div class="book-cover-img d-flex align-items-center justify-content-center text-muted">
-                    <i class="bi bi-book fs-1 text-secondary opacity-50"></i>
+                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted p-3 text-center">
+                    <i class="bi bi-book fs-1 opacity-50 mb-2"></i>
+                    <span class="small fw-semibold">{{ book.title }}</span>
                 </div>
                 {% endif %}
             </a>
 
-            <!-- Thông tin sách -->
-            <div class="card-body p-3 d-flex flex-column flex-grow-1">
-                <h6 class="card-title fw-bold mb-1">
-                    <a href="{{ url_for('book_detail', id=book.id) }}" class="text-decoration-none text-dark hover-primary line-clamp-2">
-                        {{ book.title }}
-                    </a>
-                </h6>
-                <small class="text-muted d-block mb-2">{{ book.author }}</small>
+            <div class="book-card-body">
+                <div class="small text-muted mb-1">{{ book.category.name if book.category else 'Sách chuyên ngành' }}</div>
+                <h2 class="book-card-title">
+                    <a href="{{ url_for('book_detail', id=book.id) }}">{{ book.title }}</a>
+                </h2>
+                <div class="small text-muted mb-3">{{ book.author }}</div>
 
                 <div class="mt-auto pt-2 border-top">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fw-bold text-danger fs-5">{{ book.price | vnd }}</span>
+                        <span class="book-price">{{ book.price | vnd }}</span>
                         {% if book.stock > 0 %}
-                        <span class="badge bg-light text-secondary border">Còn {{ book.stock }}</span>
+                        <span class="stock-chip stock-chip-ok">Còn {{ book.stock }}</span>
                         {% else %}
-                        <span class="badge bg-danger-subtle text-danger border border-danger">Hết hàng</span>
+                        <span class="stock-chip stock-chip-out">Hết hàng</span>
                         {% endif %}
                     </div>
 
-                    <!-- Nút Thêm vào giỏ -->
                     {% if book.stock > 0 %}
                     <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold py-1">
-                            + Thêm vào giỏ
+                        <button type="submit" class="btn btn-outline-primary btn-sm w-100 py-2">
+                            <i class="bi bi-bag-plus me-1"></i>Thêm vào giỏ
                         </button>
                     </form>
                     {% else %}
-                    <button class="btn btn-secondary btn-sm w-100 py-1" disabled>
+                    <button type="button" class="btn btn-light text-muted btn-sm w-100 py-2 border" disabled>
                         Hết hàng
                     </button>
                     {% endif %}
                 </div>
             </div>
-        </div>
+        </article>
     </div>
     {% else %}
     <div class="col-12">
-        <div class="text-center py-5 card border-0 shadow-sm">
-            <i class="bi bi-search fs-1 text-muted mb-2"></i>
-            <h5 class="text-muted">Không tìm thấy cuốn sách nào phù hợp!</h5>
-            <p class="text-secondary small">Vui lòng thử lại với từ khóa hoặc danh mục khác.</p>
-            <div class="mt-2">
-                <a href="{{ url_for('book_list') }}" class="btn btn-outline-primary btn-sm">Xem tất cả sách</a>
-            </div>
+        <div class="paper-card text-center py-5 px-3">
+            <i class="bi bi-search fs-1 text-muted mb-2 d-block"></i>
+            <h3 class="h5 fw-bold text-dark">Không tìm thấy cuốn sách nào phù hợp</h3>
+            <p class="text-muted small mb-3">Thử từ khóa khác hoặc bấm xem lại toàn bộ tủ sách.</p>
+            <a href="{{ url_for('book_list') }}" class="btn btn-outline-primary btn-sm px-3">Xem tất cả sách</a>
         </div>
     </div>
     {% endfor %}

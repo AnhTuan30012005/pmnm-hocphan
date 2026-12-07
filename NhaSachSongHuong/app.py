@@ -35,6 +35,33 @@ def vnd_filter(value):
         return "0 đ"
 
 
+_DEFAULT_BOOK_COVERS = {
+    "lập trình python cơ bản": "img/books/python-co-ban.jpg",
+    "giáo trình flask": "img/books/giao-trinh-flask.jpg",
+    "cơ sở dữ liệu": "img/books/co-so-du-lieu.jpg",
+    "pro git": "img/books/pro-git.jpg",
+    "mạng máy tính": "img/books/mang-may-tinh.jpg",
+    "clean code": "img/books/clean-code.jpg",
+}
+
+
+@app.template_global("book_cover_url")
+def book_cover_url(book):
+    """Trả về URL ảnh bìa (ưu tiên ảnh upload của Admin, fallback sang bộ ảnh minh họa theo tên sách)."""
+    img = (getattr(book, "image", None) or "").strip()
+    if img:
+        if img.startswith(("http://", "https://")):
+            return img
+        if img.startswith("img/"):
+            return url_for("static", filename=img)
+        return url_for("static", filename=f"uploads/{img}")
+    title_key = (getattr(book, "title", "") or "").strip().lower()
+    mapped = _DEFAULT_BOOK_COVERS.get(title_key)
+    if mapped:
+        return url_for("static", filename=mapped)
+    return ""
+
+
 @app.context_processor
 def inject_common_data():
     # 1. Tổng số lượng sách trong giỏ hàng (hiển thị trên badge cam)
@@ -416,11 +443,11 @@ def admin_books():
     if category_id:
         query = query.filter(Book.category_id == category_id)
 
-    if stock_filter == "available":
+    if stock_filter in ("available", "in_stock"):
         query = query.filter(Book.stock > 5)
-    elif stock_filter == "low":
+    elif stock_filter in ("low", "low_stock"):
         query = query.filter(Book.stock > 0, Book.stock <= 5)
-    elif stock_filter == "out":
+    elif stock_filter in ("out", "out_of_stock"):
         query = query.filter(Book.stock == 0)
 
     # 5 cuốn/trang, mới nhất trước
@@ -524,8 +551,8 @@ def admin_edit_book(id):
             file_path = os.path.join(app.config["UPLOAD_FOLDER"], unique_filename)
             file.save(file_path)
 
-            # Xóa ảnh cũ nếu có
-            if book.image:
+            # Xóa ảnh cũ (chỉ xóa ảnh upload do Admin tải lên)
+            if book.image and not book.image.startswith("img/"):
                 old_path = os.path.join(app.config["UPLOAD_FOLDER"], book.image)
                 if os.path.exists(old_path):
                     try:
@@ -563,8 +590,8 @@ def admin_delete_book(id):
         flash(f"✕ Không thể xóa sách '{book.title}': sách này đã có trong đơn hàng!", "danger")
         return redirect(url_for("admin_books"))
 
-    # Xóa file ảnh bìa nếu có
-    if book.image:
+    # Xóa file ảnh bìa upload nếu có
+    if book.image and not book.image.startswith("img/"):
         img_path = os.path.join(app.config["UPLOAD_FOLDER"], book.image)
         if os.path.exists(img_path):
             try:
@@ -815,12 +842,12 @@ def init_db():
             db.session.commit()
 
             # 6 cuốn sách như trên slide trang 4 và 10
-            b1 = Book(title="Lập trình Python cơ bản", author="Nguyễn Văn A", publisher="NXB Đại học Huế", year=2024, price=95000, stock=30, description="Giáo trình lập trình Python căn bản cho sinh viên khoa CNTT.", category_id=c_laptrinh.id)
-            b2 = Book(title="Giáo trình Flask", author="Miguel Grinberg", publisher="NXB Đại học Huế", year=2024, price=120000, stock=20, description="Xây dựng ứng dụng web hiện đại với Python Flask và Jinja2.", category_id=c_laptrinh.id)
-            b3 = Book(title="Cơ sở dữ liệu", author="Trần Văn B", publisher="NXB Đại học Huế", year=2023, price=85000, stock=0, description="Lý thuyết và thực hành thiết kế CSDL quan hệ chuẩn hóa.", category_id=c_csdl.id)
-            b4 = Book(title="Pro Git", author="Scott Chacon", publisher="NXB Đại học Huế", year=2022, price=150000, stock=15, description="Hướng dẫn toàn diện về kiểm soát phiên bản mã nguồn với Git.", category_id=c_congcu.id)
-            b5 = Book(title="Mạng máy tính", author="Lê Văn C", publisher="NXB Đại học Huế", year=2023, price=110000, stock=12, description="Kiến trúc mạng TCP/IP, định tuyến và phân tầng mạng.", category_id=c_mang.id)
-            b6 = Book(title="Clean Code", author="Robert C. Martin", publisher="NXB Đại học Huế", year=2020, price=180000, stock=5, description="Nghệ thuật viết mã nguồn sạch, dễ đọc và dễ bảo trì.", category_id=c_kynang.id)
+            b1 = Book(title="Lập trình Python cơ bản", author="Nguyễn Văn A", publisher="NXB Đại học Huế", year=2024, price=95000, stock=30, description="Giáo trình lập trình Python căn bản cho sinh viên khoa CNTT.", category_id=c_laptrinh.id, image="img/books/python-co-ban.jpg")
+            b2 = Book(title="Giáo trình Flask", author="Miguel Grinberg", publisher="NXB Đại học Huế", year=2024, price=120000, stock=20, description="Xây dựng ứng dụng web hiện đại với Python Flask và Jinja2.", category_id=c_laptrinh.id, image="img/books/giao-trinh-flask.jpg")
+            b3 = Book(title="Cơ sở dữ liệu", author="Trần Văn B", publisher="NXB Đại học Huế", year=2023, price=85000, stock=0, description="Lý thuyết và thực hành thiết kế CSDL quan hệ chuẩn hóa.", category_id=c_csdl.id, image="img/books/co-so-du-lieu.jpg")
+            b4 = Book(title="Pro Git", author="Scott Chacon", publisher="NXB Đại học Huế", year=2022, price=150000, stock=15, description="Hướng dẫn toàn diện về kiểm soát phiên bản mã nguồn với Git.", category_id=c_congcu.id, image="img/books/pro-git.jpg")
+            b5 = Book(title="Mạng máy tính", author="Lê Văn C", publisher="NXB Đại học Huế", year=2023, price=110000, stock=12, description="Kiến trúc mạng TCP/IP, định tuyến và phân tầng mạng.", category_id=c_mang.id, image="img/books/mang-may-tinh.jpg")
+            b6 = Book(title="Clean Code", author="Robert C. Martin", publisher="NXB Đại học Huế", year=2020, price=180000, stock=5, description="Nghệ thuật viết mã nguồn sạch, dễ đọc và dễ bảo trì.", category_id=c_kynang.id, image="img/books/clean-code.jpg")
 
             db.session.add_all([b1, b2, b3, b4, b5, b6])
             db.session.commit()

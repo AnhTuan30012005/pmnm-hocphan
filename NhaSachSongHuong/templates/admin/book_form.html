@@ -88,13 +88,13 @@
                             <div class="invalid-feedback d-block">{{ error }}</div>
                         {% endfor %}
 
-                        {% if is_edit and book.image %}
+                        {% if is_edit and book_cover_url(book) %}
                         <div class="mt-3 p-3 bg-light rounded border d-flex align-items-center gap-3">
-                            <img src="{{ url_for('static', filename='uploads/' + book.image) }}" 
-                                 alt="Ảnh hiện tại" class="rounded shadow-sm" style="width: 60px; height: 80px; object-fit: cover;">
+                            <img src="{{ book_cover_url(book) }}" 
+                                 alt="Ảnh hiện tại" class="rounded border" style="width: 60px; height: 80px; object-fit: cover;">
                             <div>
                                 <small class="text-muted d-block">Ảnh bìa hiện tại:</small>
-                                <span class="fw-semibold">{{ book.image }}</span>
+                                <span class="fw-semibold">{{ book.image or 'Ảnh minh họa mặc định' }}</span>
                                 <small class="text-muted d-block">(Chọn ảnh mới bên trên nếu muốn thay đổi)</small>
                             </div>
                         </div>

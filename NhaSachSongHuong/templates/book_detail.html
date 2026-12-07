@@ -13,39 +13,43 @@
     </ol>
 </nav>
 
-<div class="card p-4 shadow-sm border-0">
-    <div class="row g-4">
+<div class="paper-card p-3 p-md-4">
+    <div class="row g-4 align-items-start">
         <!-- Cột Ảnh bìa -->
-        <div class="col-md-4 text-center">
-            {% if book.image %}
-            <img src="{{ url_for('static', filename='uploads/' ~ book.image) }}" class="img-fluid rounded shadow-sm border" style="max-height: 400px; object-fit: cover;" alt="{{ book.title }}">
-            {% else %}
-            <div class="bg-light rounded d-flex align-items-center justify-content-center border" style="height: 380px;">
-                <div class="text-center text-muted">
-                    <i class="bi bi-book fs-1 opacity-50"></i>
-                    <p class="mt-2 small">Ảnh bìa</p>
+        <div class="col-md-4">
+            {% set cover_src = book_cover_url(book) %}
+            <div class="detail-cover-frame mx-auto">
+                {% if cover_src %}
+                <img src="{{ cover_src }}" alt="Bìa sách {{ book.title }}">
+                {% else %}
+                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted p-4 text-center">
+                    <i class="bi bi-book fs-1 opacity-50 mb-2"></i>
+                    <span class="small">{{ book.title }}</span>
                 </div>
+                {% endif %}
             </div>
-            {% endif %}
         </div>
 
         <!-- Cột Chi tiết sách -->
         <div class="col-md-8">
-            <h2 class="fw-bold text-dark mb-2">{{ book.title }}</h2>
-            <p class="text-muted mb-3 fs-6">
+            <div class="mb-2">
+                <span class="badge rounded-pill" style="background: var(--huong-indigo-soft); color: var(--huong-indigo);">{{ book.category.name }}</span>
+            </div>
+            <h1 class="h2 fw-bold text-dark mb-2">{{ book.title }}</h1>
+            <p class="text-muted mb-3">
                 Tác giả: <strong class="text-dark">{{ book.author }}</strong> · {{ book.publisher or 'NXB Đại học Huế' }}, {{ book.year }}
             </p>
 
-            <div class="p-3 bg-light rounded-3 mb-3">
-                <span class="fs-2 fw-bold text-danger">{{ book.price | vnd }}</span>
+            <div class="p-3 rounded-3 mb-3 border" style="background: var(--paper-ivory); border-color: var(--hairline-sand) !important;">
+                <div class="book-price fs-2">{{ book.price | vnd }}</div>
+                <div class="small text-muted mt-1">Miễn phí giao hàng cho đơn từ 200.000 đ</div>
             </div>
 
             <div class="mb-3">
-                <span class="text-muted d-block mb-1">Danh mục: <strong class="text-primary">{{ book.category.name }}</strong></span>
                 {% if book.stock > 0 %}
-                <span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>● Còn {{ book.stock }} cuốn</span>
+                <span class="stock-chip stock-chip-ok"><i class="bi bi-check-circle-fill me-1"></i>Còn {{ book.stock }} cuốn trong kho</span>
                 {% else %}
-                <span class="text-danger fw-semibold"><i class="bi bi-x-circle-fill me-1"></i>Hết hàng</span>
+                <span class="stock-chip stock-chip-out"><i class="bi bi-x-circle-fill me-1"></i>Hết hàng</span>
                 {% endif %}
             </div>
 

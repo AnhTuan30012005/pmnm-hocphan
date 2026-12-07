@@ -159,23 +159,25 @@ python app.py
 
 ## 🧪 Chạy Kiểm Thử Tự Động (Unit Tests)
 
-Bộ test tự động `test_app.py` kiểm tra toàn bộ 10 kịch bản:
+Bộ test tự động `test_app.py` kiểm tra toàn bộ 12 kịch bản:
 ```powershell
 python test_app.py
 ```
 **Kết quả kiểm thử:**
 ```
-Ran 10 tests in 0.352s
+Ran 12 tests in 0.330s
 OK
 ```
 Bao gồm:
-1. `test_01_catalog_view_and_filter`: Xem danh mục sách, lọc thể loại, tìm kiếm từ khóa.
+1. `test_01_catalog_view_and_filter`: Xem danh mục sách, lọc thể loại (`category_id`), tìm kiếm từ khóa.
 2. `test_02_book_detail_and_stock_badge`: Chi tiết sách và hiển thị trạng thái tồn kho / hết hàng.
 3. `test_03_cart_operations`: Thêm giỏ hàng, cập nhật tăng/giảm số lượng, xóa sách, dọn sạch giỏ.
 4. `test_04_checkout_and_order_creation`: Đặt hàng thành công, trừ kho tự động, áp dụng freeship $\ge 200\text{k}$.
 5. `test_05_admin_dashboard`: Kiểm tra 4 thẻ thống kê và canvas biểu đồ doanh thu.
 6. `test_06_admin_books_crud_and_safety_rule`: Thêm/sửa sách, chặn trùng tên, chặn xóa sách đã có đơn hàng.
 7. `test_07_admin_categories_and_safety_rule`: Thêm danh mục, chặn xóa danh mục đang có sách.
-8. `test_08_admin_orders_and_state_machine`: Chuyển trạng thái đơn và tự động hoàn trả tồn kho khi hủy đơn.
+8. `test_08_admin_orders_and_state_machine`: Chuyển trạng thái đơn, lưu ghi chú xử lý và tự động hoàn trả tồn kho khi hủy đơn.
 9. `test_09_checkout_phone_validation_regex`: Bắt lỗi định dạng số điện thoại theo chuẩn Regex.
 10. `test_10_admin_orders_filter_and_search`: Lọc đơn hàng theo tab trạng thái và tìm kiếm khách hàng.
+11. `test_11_csrf_protection_enforced`: Kiểm tra `CSRFProtect` từ chối request `POST` thiếu token.
+12. `test_12_editorial_ui_and_book_covers`: Kiểm tra CSS `songhuong.css`, banner và bộ ảnh bìa sách.
