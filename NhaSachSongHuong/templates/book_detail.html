@@ -59,6 +59,7 @@
             <!-- Form Chọn số lượng & Thêm vào giỏ -->
             {% if book.stock > 0 and max_can_add > 0 %}
             <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST" class="pt-3 border-top">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="row g-3 align-items-center">
                     <div class="col-auto">
                         <label class="form-label fw-bold mb-0">Số lượng:</label>

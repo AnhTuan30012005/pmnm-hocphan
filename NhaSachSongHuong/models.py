@@ -11,7 +11,7 @@ class Category(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
     description: Mapped[str | None] = mapped_column(String(255), default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
     # 1-N relationship with Book
     books: Mapped[list["Book"]] = relationship(
@@ -34,7 +34,7 @@ class Book(db.Model):
     stock: Mapped[int] = mapped_column(Integer, default=0)
     description: Mapped[str | None] = mapped_column(Text, default="")
     image: Mapped[str | None] = mapped_column(String(255), default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
     # Khóa ngoại liên kết tới Category
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
@@ -62,7 +62,7 @@ class Order(db.Model):
     total_amount: Mapped[int] = mapped_column(Integer, default=0)
     # Trạng thái: 'Chờ xác nhận', 'Đang giao', 'Hoàn tất', 'Đã huỷ'
     status: Mapped[str] = mapped_column(String(50), default="Chờ xác nhận")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
     # 1-N relationship with OrderItem
     items: Mapped[list["OrderItem"]] = relationship(
@@ -107,7 +107,7 @@ class OrderStatusHistory(db.Model):
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), nullable=False)
     status: Mapped[str] = mapped_column(String(50), nullable=False)
     note: Mapped[str | None] = mapped_column(String(255), default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
     order: Mapped["Order"] = relationship("Order", back_populates="status_history")
 

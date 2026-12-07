@@ -35,15 +35,18 @@
                 <tr>
                     <td>
                         {% if item.book.image %}
-                        <img src="{{ url_for('static', filename='uploads/' ~ item.book.image) }}" class="rounded border" style="width: 50px; height: 65px; object-fit: cover;" alt="{{ item.book.title }}">
+                        <img src="{{ url_for('static', filename='uploads/' ~ item.book.image) }}" class="rounded border"
+                            style="width: 50px; height: 65px; object-fit: cover;" alt="{{ item.book.title }}">
                         {% else %}
-                        <div class="rounded border bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 65px;">
+                        <div class="rounded border bg-light d-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 65px;">
                             <i class="bi bi-book text-muted"></i>
                         </div>
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{{ url_for('book_detail', id=item.book.id) }}" class="fw-bold text-dark text-decoration-none">
+                        <a href="{{ url_for('book_detail', id=item.book.id) }}"
+                            class="fw-bold text-dark text-decoration-none">
                             {{ item.book.title }}
                         </a>
                         <small class="text-muted d-block">{{ item.book.author }}</small>
@@ -55,14 +58,18 @@
                     <td class="text-center">
                         <div class="btn-group btn-group-sm border rounded">
                             <!-- Nút trừ -->
-                            <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='decrease') }}" method="POST" class="d-inline">
+                            <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='decrease') }}"
+                                method="POST" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn btn-light px-2 py-1 border-0" title="Giảm 1">
                                     <strong>−</strong>
                                 </button>
                             </form>
                             <span class="px-3 py-1 fw-bold align-self-center bg-white">{{ item.quantity }}</span>
                             <!-- Nút cộng (bị khóa khi bằng tồn kho) -->
-                            <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='increase') }}" method="POST" class="d-inline">
+                            <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='increase') }}"
+                                method="POST" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn btn-light px-2 py-1 border-0" title="Tăng 1" {% if item.is_max %}disabled{% endif %}>
                                     <strong>+</strong>
                                 </button>
@@ -73,7 +80,10 @@
                         {{ item.line_total | vnd }}
                     </td>
                     <td class="text-center">
-                        <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='remove') }}" method="POST" onsubmit="return confirm('Bạn có chắc muốn bỏ sách \'{{ item.book.title }}\' khỏi giỏ hàng?');">
+                        <form action="{{ url_for('update_cart_item', book_id=item.book.id, action='remove') }}"
+                            method="POST"
+                            onsubmit="return confirm('Bạn có chắc muốn bỏ sách \'{{ item.book.title }}\' khỏi giỏ hàng?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="btn btn-outline-danger btn-sm border-0" title="Xóa">
                                 <i class="bi bi-x-lg"></i>
                             </button>
@@ -99,7 +109,9 @@
         <a href="{{ url_for('book_list') }}" class="btn btn-outline-secondary px-3">
             ← Tiếp tục mua sách
         </a>
-        <form action="{{ url_for('clear_cart') }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn làm trống toàn bộ giỏ hàng không?');">
+        <form action="{{ url_for('clear_cart') }}" method="POST"
+            onsubmit="return confirm('Bạn có chắc chắn muốn làm trống toàn bộ giỏ hàng không?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-outline-danger px-3">
                 <i class="bi bi-trash3 me-1"></i> Xoá giỏ hàng
             </button>
@@ -128,4 +140,3 @@
 </div>
 {% endif %}
 {% endblock %}
-

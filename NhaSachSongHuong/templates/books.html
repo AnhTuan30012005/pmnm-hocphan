@@ -71,6 +71,7 @@
                     <!-- Nút Thêm vào giỏ -->
                     {% if book.stock > 0 %}
                     <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold py-1">
                             + Thêm vào giỏ
                         </button>

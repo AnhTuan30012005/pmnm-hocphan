@@ -173,6 +173,7 @@
                 {% else %}
                 <!-- Cho phép chuyển trạng thái theo máy trạng thái -->
                 <form method="POST" action="{{ url_for('admin_order_detail', id=order.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="action" value="update_status">
                     <div class="mb-3">
                         <label class="form-label fw-bold small text-muted">Trạng thái hiện tại</label>

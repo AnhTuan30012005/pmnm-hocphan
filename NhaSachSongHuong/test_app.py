@@ -93,10 +93,11 @@ class NhaSachSongHuongTestSuite(unittest.TestCase):
         self.assertIn("Lập trình Python cơ bản".encode("utf-8"), res.data)
         self.assertIn("Giáo trình Flask".encode("utf-8"), res.data)
 
-        # Lọc theo danh mục Lập trình
-        res_cat = self.client.get(f"/books?category={self.c1_id}")
+        # Lọc theo danh mục Lập trình (tham số chuẩn category_id)
+        res_cat = self.client.get(f"/books?category_id={self.c1_id}")
         self.assertEqual(res_cat.status_code, 200)
         self.assertIn("Lập trình Python cơ bản".encode("utf-8"), res_cat.data)
+        self.assertNotIn("Trần Văn B".encode("utf-8"), res_cat.data)
 
         # Tìm kiếm theo từ khóa
         res_search = self.client.get("/books?q=Flask")
@@ -267,6 +268,7 @@ class NhaSachSongHuongTestSuite(unittest.TestCase):
         )
         self.assertEqual(res_ship.status_code, 200)
         self.assertIn("Đã cập nhật trạng thái đơn hàng".encode("utf-8"), res_ship.data)
+        self.assertIn("Giao cho Viettel Post".encode("utf-8"), res_ship.data)
 
         with app.app_context():
             order = db.session.get(Order, self.o12_id)
@@ -323,6 +325,16 @@ class NhaSachSongHuongTestSuite(unittest.TestCase):
         res_search = self.client.get("/admin/orders?q=Nguyễn+Văn+An")
         self.assertEqual(res_search.status_code, 200)
         self.assertIn("Nguyễn Văn An".encode("utf-8"), res_search.data)
+
+    def test_11_csrf_protection_enforced(self):
+        """Kiểm tra bảo vệ CSRF khi bật kiểm tra token trên các nút POST."""
+        prev = app.config.get("WTF_CSRF_ENABLED", True)
+        app.config["WTF_CSRF_ENABLED"] = True
+        try:
+            res_no_token = self.client.post(f"/cart/add/{self.b1_id}", data={"quantity": 1})
+            self.assertEqual(res_no_token.status_code, 400)
+        finally:
+            app.config["WTF_CSRF_ENABLED"] = prev
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ from flask import (
     Flask, render_template, request, redirect, url_for, flash, session, abort
 )
 from flask_sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CSRFProtect
 from sqlalchemy import func, desc, or_
 from werkzeug.utils import secure_filename
 from models import db, Category, Book, Order, OrderItem, OrderStatusHistory
@@ -18,6 +19,7 @@ app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB tối đa
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "uploads")
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+csrf = CSRFProtect(app)
 db.init_app(app)
 
 
@@ -105,7 +107,6 @@ def get_cart_details():
 
     return {
         "items": items,
-        "cart_items": items,
         "subtotal": subtotal,
         "shipping_fee": shipping_fee,
         "grand_total": grand_total,
@@ -943,3 +944,4 @@ init_db()
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+

@@ -68,6 +68,7 @@
                                             {% else %}
                                             <form method="POST" action="{{ url_for('admin_delete_category', id=cat.id) }}" 
                                                   class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục \'{{ cat.name }}\'?');">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa danh mục">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
@@ -80,6 +81,7 @@
                                             <div class="modal-dialog text-start">
                                                 <div class="modal-content">
                                                     <form method="POST" action="{{ url_for('admin_edit_category', id=cat.id) }}">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                         <div class="modal-header">
                                                             <h5 class="modal-title fw-bold">Chỉnh sửa danh mục #{{ cat.id }}</h5>
                                                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
