@@ -2,10 +2,11 @@ import os
 import unittest
 from datetime import datetime
 
-# Đặt biến môi trường và file db test trước
-TEST_DB = "test_nhasach.db"
+# Đặt biến môi trường và file db test TRƯỚC khi import app để không đụng instance/nhasach.db
+TEST_DB = os.path.abspath("test_nhasach.db")
 if os.path.exists(TEST_DB):
     os.remove(TEST_DB)
+os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB}"
 
 from app import app, db
 from models import Category, Book, Order, OrderItem, OrderStatusHistory
@@ -16,7 +17,6 @@ class NhaSachSongHuongTestSuite(unittest.TestCase):
     def setUpClass(cls):
         app.config["TESTING"] = True
         app.config["WTF_CSRF_ENABLED"] = False
-        app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{TEST_DB}"
         cls.client = app.test_client()
 
         with app.app_context():

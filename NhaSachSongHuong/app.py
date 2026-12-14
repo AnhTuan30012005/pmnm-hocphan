@@ -13,7 +13,7 @@ from forms import CheckoutForm, BookForm, CategoryForm
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "nhasach-songhuong-secret-key-2026"
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///nhasach.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///nhasach.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB tối đa
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "uploads")
