@@ -25,6 +25,7 @@
     </div>
 </section>
 
+<!-- [TIM] FORM SEARCH & LỌC DANH MỤC (method="GET", gửi ?q= & ?category_id= về book_list) -->
 <!-- Màn hình ①: Thanh tìm kiếm & dải danh mục -->
 <section class="filter-sheet mb-4" aria-label="Tìm kiếm và lọc sách">
     <form method="GET" action="{{ url_for('book_list') }}" class="row g-2 align-items-center mb-3">
@@ -97,6 +98,7 @@
                     </div>
 
                     {% if book.stock > 0 %}
+                    <!-- [TIM] NÚT THÊM VÀO GIỎ HÀNG TRÊN THẺ SÁCH (POST /cart/add/<book_id>, mặc định 1 cuốn) -->
                     <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-outline-primary btn-sm w-100 py-2">

@@ -1,3 +1,4 @@
+# [TIM] CSDL SQLITE 5 BẢNG (SQLAlchemy ORM): Category, Book, Order, OrderItem, OrderStatusHistory
 from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import String, Integer, Float, DateTime, ForeignKey, Text

@@ -11,6 +11,7 @@ from werkzeug.utils import secure_filename
 from models import db, Category, Book, Order, OrderItem, OrderStatusHistory
 from forms import CheckoutForm, BookForm, CategoryForm
 
+# [TIM] CẤU HÌNH CHÍNH: SECRET_KEY ký cookie session, CSDL SQLite (instance/nhasach.db) & CSRF
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "nhasach-songhuong-secret-key-2026"
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///nhasach.db")
@@ -62,6 +63,7 @@ def book_cover_url(book):
     return ""
 
 
+# [TIM] BIẾN DÙNG CHUNG MỌI TRANG: Tự tính cart_count (số giỏ hàng) & pending_orders_count (menu Admin)
 @app.context_processor
 def inject_common_data():
     # 1. Tổng số lượng sách trong giỏ hàng (hiển thị trên badge cam)
@@ -82,7 +84,7 @@ def inject_common_data():
 
 
 # ==========================================
-# GIỎ HÀNG (SESSION HELPERS)
+# [TIM] GIỎ HÀNG TRONG SESSION: Lưu {book_id: số_lượng} trong cookie; không lưu giá tiền
 # ==========================================
 def get_cart():
     return session.get("cart", {})
@@ -91,6 +93,7 @@ def save_cart(cart):
     session["cart"] = cart
     session.modified = True
 
+# [TIM] TÍNH TIỀN GIỎ HÀNG & MIỄN PHÍ SHIP >= 200.000 đ: Query giá mới nhất từ bảng Book
 def get_cart_details():
     """
     Lấy chi tiết giỏ hàng:
@@ -128,7 +131,7 @@ def get_cart_details():
 
     save_cart(updated_cart)
 
-    # Quy tắc phí giao hàng: 20.000 đ, miễn phí khi tạm tính từ 200.000 đ
+    # [TIM] QUY TẮC MIỄN PHÍ GIAO HÀNG: Miễn phí ship (0 đ) nếu tạm tính >= 200.000 đ, dưới 200k tính 20.000 đ
     shipping_fee = 0 if subtotal >= 200000 or subtotal == 0 else 20000
     grand_total = subtotal + shipping_fee
 
@@ -145,6 +148,7 @@ def get_cart_details():
 # PHẦN A. TRANG BÁN HÀNG
 # ==========================================
 
+# [TIM] SEARCH & LỌC DANH MỤC TRANG CHỦ: ?q= tìm tên sách/tác giả (ilike) & ?category_id=
 # Màn hình ①: Danh sách sách
 @app.route("/")
 @app.route("/books")
@@ -193,7 +197,7 @@ def book_detail(id):
     )
 
 
-# Thêm vào giỏ hàng
+# [TIM] NÚT THÊM VÀO GIỎ HÀNG (POST): Lưu str(book_id): số_lượng vào session['cart'], mặc định 1 nếu từ trang chủ
 @app.route("/cart/add/<int:book_id>", methods=["POST"])
 def add_to_cart(book_id):
     book = db.session.get(Book, book_id)
@@ -278,6 +282,7 @@ def clear_cart():
     return redirect(url_for("view_cart"))
 
 
+# [TIM] NÚT ĐẶT HÀNG (checkout): Đọc session -> check kho -> flush() lấy order.id -> tạo OrderItem -> trừ kho -> commit() -> xóa giỏ
 # Màn hình ④: Thông tin khách hàng & Đặt hàng
 @app.route("/checkout", methods=["GET", "POST"])
 def checkout():
@@ -336,6 +341,7 @@ def checkout():
         )
         db.session.add(history)
 
+        # [TIM] CHỐT GIAO DỊCH DB (db.session.commit) & XÓA GIỎ HÀNG KHỎI SESSION (session.pop)
         db.session.commit()
 
         # 5. Xóa giỏ hàng trong session và chuyển sang màn hình ⑤
@@ -359,6 +365,7 @@ def order_success(id):
 # PHẦN B. TRANG QUẢN TRỊ (/admin)
 # ==========================================
 
+# [TIM] ADMIN TỔNG QUAN & SQLALCHEMY 2.0 (db.select, db.session.scalar)
 # Màn hình ⑥: Tổng quan Quản trị
 @app.route("/admin")
 @app.route("/admin/dashboard")
@@ -425,6 +432,7 @@ def admin_dashboard():
     )
 
 
+# [TIM] ADMIN SÁCH: Search ?q=, Lọc danh mục/tồn kho, Phân trang 5 cuốn/trang (.paginate)
 # Màn hình ⑦: Quản lý sách
 @app.route("/admin/books")
 def admin_books():
@@ -686,6 +694,7 @@ def admin_delete_category(id):
     return redirect(url_for("admin_categories"))
 
 
+# [TIM] ADMIN ĐƠN HÀNG: Lọc theo tab trạng thái, Search theo mã đơn / tên / SĐT, Phân trang 10 đơn/trang
 # Màn hình ⑩: Danh sách đơn hàng
 @app.route("/admin/orders")
 def admin_orders():
@@ -753,6 +762,7 @@ def admin_orders():
     )
 
 
+# [TIM] ADMIN CHI TIẾT ĐƠN HÀNG: Đổi trạng thái đơn & tự hoàn lại tồn kho nếu Hủy đơn
 # Màn hình ⑪: Chi tiết đơn hàng & Xử lý trạng thái
 @app.route("/admin/orders/<int:id>", methods=["GET", "POST"])
 def admin_order_detail(id):

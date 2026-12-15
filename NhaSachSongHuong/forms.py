@@ -9,6 +9,7 @@ from wtforms.validators import DataRequired, Optional, Email, Regexp, NumberRang
 
 current_year = datetime.now().year
 
+# [TIM] FORM ĐẶT HÀNG (CheckoutForm): Kiểm tra SĐT 10 số (^0\d{9}$) + Flask-WTF bảo vệ CSRF tự động
 class CheckoutForm(FlaskForm):
     customer_name = StringField(
         "Họ tên *",
