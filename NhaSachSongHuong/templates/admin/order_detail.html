@@ -103,8 +103,9 @@
                             {% for item in order.items %}
                             <tr>
                                 <td class="ps-3">
-                                    {% if item.book and item.book.image %}
-                                    <img src="{{ url_for('static', filename='uploads/' + item.book.image) }}" 
+                                    {% set item_cover = book_cover_url(item.book) if item.book else '' %}
+                                    {% if item_cover %}
+                                    <img src="{{ item_cover }}" 
                                          alt="{{ item.book.title }}" class="rounded shadow-sm" style="width: 44px; height: 60px; object-fit: cover;">
                                     {% else %}
                                     <div class="bg-light text-secondary rounded d-flex align-items-center justify-content-center" 

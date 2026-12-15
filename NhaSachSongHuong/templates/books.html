@@ -10,7 +10,8 @@
             Tủ sách Công nghệ &amp; Giáo trình tuyển chọn
         </h1>
         <p class="text-muted mb-0" style="max-width: 56ch;">
-            Từ nền tảng Python, Flask, cơ sở dữ liệu quan hệ đến kiến trúc mã sạch — đóng gói kỹ, giao nhanh nội thành Huế và miễn phí vận chuyển từ 200.000đ.
+            Từ nền tảng Python, Flask, cơ sở dữ liệu quan hệ đến kiến trúc mã sạch — đóng gói kỹ, giao nhanh nội thành
+            Huế và miễn phí vận chuyển từ 200.000đ.
         </p>
         <div class="bookstore-hero-stats">
             <span><strong>{{ books|length }}</strong> đầu sách hiển thị</span>
@@ -20,8 +21,7 @@
     </div>
     <div class="bookstore-hero-media">
         <img src="{{ url_for('static', filename='img/books/hero-songhuong.jpg') }}"
-             alt="Góc đọc sách Nhà sách Sông Hương bên bờ sông Hương Huế"
-             loading="eager">
+            alt="Góc đọc sách Nhà sách Sông Hương bên bờ sông Hương Huế" loading="eager">
     </div>
 </section>
 
@@ -32,14 +32,15 @@
         <div class="col-md-7 col-lg-8">
             <div class="input-group">
                 <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                <input type="search" name="q" class="form-control" placeholder="Tìm theo tên sách hoặc tác giả..." value="{{ q }}" aria-label="Từ khóa tìm sách">
+                <input type="search" name="q" class="form-control" placeholder="Tìm theo tên sách hoặc tác giả..."
+                    value="{{ q }}" aria-label="Từ khóa tìm sách">
             </div>
         </div>
         <div class="col-md-3 col-lg-3">
             <select name="category_id" class="form-select" aria-label="Chọn danh mục">
                 <option value="">Tất cả danh mục</option>
                 {% for cat in categories %}
-                <option value="{{ cat.id }}" {% if selected_category_id == cat.id %}selected{% endif %}>
+                <option value="{{ cat.id }}" {% if selected_category_id==cat.id %}selected{% endif %}>
                     {{ cat.name }}
                 </option>
                 {% endfor %}
@@ -51,13 +52,13 @@
     </form>
 
     <div class="d-flex flex-wrap gap-2 align-items-center">
-        <a href="{{ url_for('book_list', q=q) }}" class="cat-pill {% if not selected_category_id %}active{% endif %}">
+        <a href="{{ url_for('book_list') }}" class="cat-pill {% if not selected_category_id and not q %}active{% endif %}">
             Tất cả
         </a>
         {% for cat in categories %}
-        <a href="{{ url_for('book_list', category_id=cat.id, q=q) }}"
-           class="cat-pill {% if selected_category_id == cat.id %}active{% endif %}">
-            {{ cat.name }}
+        <a href="{{ url_for('book_list', category_id=cat.id) }}"
+            class="cat-pill {% if selected_category_id == cat.id %}active{% endif %}">
+            {{ cat.name }} <span class="ms-1 opacity-75">({{ cat.books|length }})</span>
         </a>
         {% endfor %}
     </div>
@@ -73,7 +74,8 @@
                 {% if cover_src %}
                 <img src="{{ cover_src }}" alt="Bìa sách {{ book.title }}" loading="lazy">
                 {% else %}
-                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted p-3 text-center">
+                <div
+                    class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted p-3 text-center">
                     <i class="bi bi-book fs-1 opacity-50 mb-2"></i>
                     <span class="small fw-semibold">{{ book.title }}</span>
                 </div>
@@ -81,7 +83,8 @@
             </a>
 
             <div class="book-card-body">
-                <div class="small text-muted mb-1">{{ book.category.name if book.category else 'Sách chuyên ngành' }}</div>
+                <div class="small text-muted mb-1">{{ book.category.name if book.category else 'Sách chuyên ngành' }}
+                </div>
                 <h2 class="book-card-title">
                     <a href="{{ url_for('book_detail', id=book.id) }}">{{ book.title }}</a>
                 </h2>
@@ -118,8 +121,13 @@
     <div class="col-12">
         <div class="paper-card text-center py-5 px-3">
             <i class="bi bi-search fs-1 text-muted mb-2 d-block"></i>
+            {% if selected_category_id and not q %}
+            <h3 class="h5 fw-bold text-dark">Danh mục này hiện chưa có đầu sách nào</h3>
+            <p class="text-muted small mb-3">Chưa có sách thuộc danh mục đang chọn (0 đầu sách). Bạn có thể xem lại toàn bộ tủ sách hoặc thêm sách trong Admin.</p>
+            {% else %}
             <h3 class="h5 fw-bold text-dark">Không tìm thấy cuốn sách nào phù hợp</h3>
             <p class="text-muted small mb-3">Thử từ khóa khác hoặc bấm xem lại toàn bộ tủ sách.</p>
+            {% endif %}
             <a href="{{ url_for('book_list') }}" class="btn btn-outline-primary btn-sm px-3">Xem tất cả sách</a>
         </div>
     </div>
